@@ -1,6 +1,6 @@
 # SharePoint Page Migrator
 
-Sanitized portfolio copy of a `.NET 8` migration tool for moving classic SharePoint 2016 content into modern SharePoint Online pages.
+Sanitized portfolio version of a `.NET 8` migration tool for moving classic SharePoint 2016 content into modern SharePoint Online pages.
 
 ## Overview
 
@@ -111,3 +111,7 @@ dotnet test src/PageMigrator.Tests --no-restore
 ```
 
 The tests cover targeted migration logic such as URL rewriting, web-part classification, and source HTML handling.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
