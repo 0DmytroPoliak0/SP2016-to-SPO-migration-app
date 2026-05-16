@@ -137,6 +137,7 @@ Known limitations include:
 - `src/PageMigrator.Tests` - unit tests for URL rewriting, web-part parsing, and content formatting
 - `docs/EXAMPLE-MIGRATION.md` - fake end-to-end walkthrough for a first trial
 - `docs/PILOT-CHECKLIST.md` - low-risk process for trying the tool with a sandbox site
+- `docs/RELEASING.md` - maintainer notes for creating downloadable GitHub releases
 - `docs/LINKEDIN-LAUNCH-POST.md` - ready-to-use launch copy for sharing the project
 
 For a more operator-focused runbook, see `src/PageMigrator/README.md`.
@@ -167,6 +168,16 @@ The detailed pilot workflow lives in [docs/PILOT-CHECKLIST.md](docs/PILOT-CHECKL
 
 For a public-safe fake example of how a trial run can look, see [docs/EXAMPLE-MIGRATION.md](docs/EXAMPLE-MIGRATION.md).
 
+## Releases
+
+This repo is now set up for downloadable GitHub releases.
+
+- tag a version like `v0.1.0`
+- push the tag to GitHub
+- GitHub Actions will build release zip packages for supported platforms and attach them to the release
+
+The maintainer steps live in [docs/RELEASING.md](docs/RELEASING.md).
+
 ## Testing
 
 From the repo root:
@@ -180,7 +191,7 @@ The tests cover targeted migration logic such as URL rewriting, web-part classif
 
 ## Packaging And Release Notes
 
-If you want to distribute the app to testers who should not build from source, the next practical step is to publish a self-contained release and attach it to a GitHub release. I added a short rollout checklist in [docs/PILOT-CHECKLIST.md](docs/PILOT-CHECKLIST.md), and a launch post draft in [docs/LINKEDIN-LAUNCH-POST.md](docs/LINKEDIN-LAUNCH-POST.md).
+If you want to distribute the app to testers who should not build from source, the repo now includes release automation plus a short rollout checklist in [docs/PILOT-CHECKLIST.md](docs/PILOT-CHECKLIST.md), a maintainer release guide in [docs/RELEASING.md](docs/RELEASING.md), and a launch post draft in [docs/LINKEDIN-LAUNCH-POST.md](docs/LINKEDIN-LAUNCH-POST.md).
 
 ## License
 

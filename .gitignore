@@ -17,6 +17,9 @@ Thumbs.db
 
 # Local tool state
 .dotnet/
+publish/
+artifacts/
+release-assets/
 
 # Local secrets and generated artifacts
 src/PageMigrator/appsettings.Development.json
