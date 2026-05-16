@@ -2,6 +2,23 @@
 
 Sanitized portfolio version of a `.NET 8` migration tool for moving classic SharePoint 2016 content into modern SharePoint Online pages.
 
+## Who This Is For
+
+- SharePoint administrators planning a move from SharePoint 2016 to SharePoint Online
+- Microsoft 365 and SharePoint consultants who need a migration starting point
+- internal platform teams validating how much classic content can be transformed automatically
+
+## Why Someone Would Use It
+
+This project is aimed at the messy middle of SharePoint migration work: not just exporting files, but recovering useful page structure and content from legacy sites and rebuilding it into something reviewable in SharePoint Online.
+
+It is most useful when a team wants to:
+
+- analyze classic pages before a full migration
+- preserve more than just raw page text
+- create modern destination pages in a sandbox for review
+- keep a visible paper trail through logs and analysis artifacts
+
 ## Overview
 
 This project is more than a simple export/import script. It sits between two different SharePoint worlds:
@@ -46,6 +63,13 @@ flowchart LR
 6. Optionally cleans the destination `Site Pages` library.
 7. Creates modern pages and writes analysis artifacts for review and troubleshooting.
 
+## Why It Feels Safer To Try
+
+- The source environment is treated as read-only.
+- Destination cleanup is optional and controlled by configuration.
+- Existing destination name collisions are handled instead of silently overwriting pages.
+- The tool writes analysis output and run logs so results can be reviewed before broader rollout.
+
 ## Key Engineering Challenges
 
 - Bridging different authentication models for on-prem SharePoint and SharePoint Online.
@@ -76,6 +100,29 @@ Main components in the repo:
 - `HtmlAgilityPack` for HTML cleanup and parsing
 - `xUnit` for unit tests
 
+## Supported Scenarios
+
+Current strengths of the project:
+
+- reading legacy SharePoint 2016 pages from one or more source sites
+- extracting publishing or wiki page body content
+- reading list item metadata and quick links
+- extracting supported classic web part content and inventories
+- mapping source layouts and content types to destination page templates
+- creating reviewable modern SharePoint Online pages in a destination site
+
+## Current Limitations
+
+This is not a full SharePoint migration platform. It is best understood as a targeted page-migration tool with analysis support.
+
+Known limitations include:
+
+- success depends on the structure and consistency of the source pages
+- not every classic web part can be recreated as a true modern equivalent
+- destination mappings are configuration-driven and may need extension for new page types
+- it currently assumes a cautious operator workflow rather than unattended large-scale batch execution
+- local build and test validation require a machine with the `.NET 8` SDK/runtime available
+
 ## Public Copy Notes
 
 - tenant URLs, user names, machine names, and secrets have been replaced with placeholders
@@ -88,6 +135,9 @@ Main components in the repo:
 
 - `src/PageMigrator` - console application and migration logic
 - `src/PageMigrator.Tests` - unit tests for URL rewriting, web-part parsing, and content formatting
+- `docs/EXAMPLE-MIGRATION.md` - fake end-to-end walkthrough for a first trial
+- `docs/PILOT-CHECKLIST.md` - low-risk process for trying the tool with a sandbox site
+- `docs/LINKEDIN-LAUNCH-POST.md` - ready-to-use launch copy for sharing the project
 
 For a more operator-focused runbook, see `src/PageMigrator/README.md`.
 
@@ -101,6 +151,22 @@ dotnet run
 
 Use a non-production destination site when testing cleanup or migration behavior.
 
+## Recommended First Trial
+
+If you want someone else to try the app with low risk, the best sequence is:
+
+1. point the tool at one small source site
+2. target a disposable SharePoint Online sandbox site
+3. keep `DeleteExistingPagesBeforeMigration` set to `false`
+4. run the migration and inspect the destination pages plus `Analysis/` output
+5. review what mapped cleanly and what would need customization
+
+The detailed pilot workflow lives in [docs/PILOT-CHECKLIST.md](docs/PILOT-CHECKLIST.md).
+
+## Example Walkthrough
+
+For a public-safe fake example of how a trial run can look, see [docs/EXAMPLE-MIGRATION.md](docs/EXAMPLE-MIGRATION.md).
+
 ## Testing
 
 From the repo root:
@@ -111,6 +177,10 @@ dotnet test src/PageMigrator.Tests --no-restore
 ```
 
 The tests cover targeted migration logic such as URL rewriting, web-part classification, and source HTML handling.
+
+## Packaging And Release Notes
+
+If you want to distribute the app to testers who should not build from source, the next practical step is to publish a self-contained release and attach it to a GitHub release. I added a short rollout checklist in [docs/PILOT-CHECKLIST.md](docs/PILOT-CHECKLIST.md), and a launch post draft in [docs/LINKEDIN-LAUNCH-POST.md](docs/LINKEDIN-LAUNCH-POST.md).
 
 ## License
 
