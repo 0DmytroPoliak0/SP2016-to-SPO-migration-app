@@ -1,0 +1,26 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip
+
+# .NET / IDE output
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.rsuser
+*.cache
+
+# Local tool state
+.dotnet/
+
+# Local secrets and generated artifacts
+src/PageMigrator/appsettings.Development.json
+src/PageMigrator/appsettings.Local.json
+src/PageMigrator/Analysis/
+src/PageMigrator/Logs/
+src/PageMigrator/Auth/*_org.txt

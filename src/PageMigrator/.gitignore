@@ -1,0 +1,33 @@
+# Build
+bin/
+obj/
+*.user
+*.suo
+*.cache
+
+# User-specific config with secrets
+appsettings.Development.json
+appsettings.Local.json
+
+# IDE
+.vs/
+.idea/
+*.rsuser
+
+# NuGet
+packages/
+*.nupkg
+project.lock.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local run artifacts
+.dotnet/
+Analysis/
+Logs/
+Auth/*_org.txt
+
+# Local secrets / machine-specific config
+appsettings.json
