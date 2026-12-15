@@ -1,6 +1,8 @@
-# SharePoint Page Migrator
+# SharePoint 2016 to SharePoint Online Page Migrator
 
 Sanitized portfolio version of a `.NET 8` migration tool for moving classic SharePoint 2016 content into modern SharePoint Online pages.
+
+**Built with** C#, .NET 8, SharePoint Server 2016, SharePoint Online.
 
 ## Who This Is For
 
@@ -196,3 +198,9 @@ If you want to distribute the app to testers who should not build from source, t
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
+
+
+## Related SharePoint tools
+
+- [SharePoint News inventory and migration workflow](https://github.com/0DmytroPoliak0/sharepoint-news-page-migrator)
+- [SharePoint developer toolkit and setup guide](https://github.com/0DmytroPoliak0/sharepoint-dev-workstation)
